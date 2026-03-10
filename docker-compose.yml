@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  openclaw:
+    image: alpine/openclaw:latest
+    container_name: openclaw-agent
+    ports:
+      - "3000:18789"
+    volumes:
+      - ./data:/workspace
+      - ./data/openclaw_config:/home/node/.openclaw
+    env_file:
+      - .env
+    restart: unless-stopped
